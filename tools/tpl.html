@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIAMI — Creators e amostras</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--bg:#f7f5f5;--red:#ff0a33;--mut:#6b6b6b;--line:#e6e2e2;--ok:#14692c;--okbg:#e3f6e8;--wbg:#fff3cd;--w:#7a5b00;--rbg:#ffe3e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 14px 48px}
+h1{font-size:22px;margin:0 0 2px;font-weight:800}.sub{color:var(--mut);font-size:12.5px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 12px}
+.st{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.st b{display:block;font-size:30px;font-weight:800;line-height:1}.st .t{font-size:12px;font-weight:700;margin-top:6px;display:block}.st .s{font-size:11px;color:var(--mut);margin-top:3px;display:block;line-height:1.35}
+.st.on{border:2px solid var(--ink);padding:13px}.st.vid.on{border-color:var(--red)}
+.st.vid b{color:var(--red)}
+.st .dot{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 7px}
+.alert{background:var(--rbg);border:1px solid #ffb3c0;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.alert b{color:#b0001f}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+.tools input{flex:1 1 220px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px Montserrat,system-ui,sans-serif;background:#fff}
+.lk{font:700 12px Montserrat,system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.lk.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.c.late{border-color:#ffb3c0;background:#fffafb}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.vid .av,.c.v .av{background:var(--red)}
+.u{font-weight:800;font-size:14px;word-break:break-all}.u a{color:var(--ink);text-decoration:none}.u a:hover{text-decoration:underline}
+.meta{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:#f0eded}
+.chip.vl{background:var(--red);color:#fff;text-decoration:none}.chip.vl:hover{opacity:.85}
+.chip.v{background:var(--okbg);color:var(--ok)}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin-top:8px}
+.f-r{background:var(--rbg);color:#b0001f}.f-y{background:var(--wbg);color:var(--w)}.f-g{background:var(--okbg);color:var(--ok)}.f-n{background:#eee;color:#555}
+.body{flex:1;min-width:0}
+.ord{border-top:1px solid var(--line);margin-top:8px;padding-top:7px;font-size:12px;line-height:1.5}.ord:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.grp{margin:20px 0 8px;font-size:13px;font-weight:800;border-bottom:2px solid var(--ink);padding-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.grp span{font-weight:600;color:var(--mut);font-size:12px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-size:13px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.msg textarea{width:100%;min-height:340px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 Montserrat,system-ui,sans-serif;resize:vertical;color:var(--ink)}
+.msg select{border:1px solid var(--line);border-radius:10px;padding:9px;font:13px Montserrat,system-ui,sans-serif;max-width:100%}
+.btn.sm{font-size:11.5px;padding:6px 12px;margin-top:10px}#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font:600 12.5px Montserrat,system-ui,sans-serif;z-index:99;max-width:90vw;display:none}
+.btn{font:700 13px Montserrat,system-ui,sans-serif;border-radius:99px;padding:10px 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.ok{font-size:12px;color:var(--ok);font-weight:700}
+.foot{font-size:11px;color:var(--mut);margin-top:24px;line-height:1.6}
+details.nao{margin-top:22px}details.nao summary{cursor:pointer;font-weight:800;font-size:13px}
+@media(max-width:720px){.steps{grid-template-columns:repeat(2,1fr)}.st b{font-size:26px}}
+</style></head><body><div class="wrap">
+<h1>AIAMI · Creators e amostras</h1>
+<div class="sub" id="upd"></div>
+<div class="steps" id="steps"></div>
+<div id="alert"></div>
+<div class="tools" id="tools"><input type="search" id="q" placeholder="Buscar creator…" autocomplete="off"><span id="sort"></span></div>
+<div id="view"></div>
+<div class="foot">Fonte: Central de afiliados e Seller Center do TikTok Shop, lidos em __STAMP__. Considera as amostras pedidas a partir do convite de inauguração (03/11/2026). Datas de pedido são as do Seller Center (a data de entrega não aparece na lista). "Vídeo gravado" = amostra marcada como concluída no TikTok. Para atualizar, use o botão 🔄 Atualizar (ele copia o pedido e abre o chat com o Claude).</div>
+</div>
+<script>
+/*DATA*/
+/*MSG*/
+const $=id=>document.getElementById(id);
+const STAMP="__STAMP__";
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=d=>{const[a,b]=d.split('/');return new Date(2026,+b-1,+a)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const daysAgo=d=>Math.round((today()-day(d))/864e5);
+const money=g=>{const n=parseFloat(String(g).replace(/[^\d,]/g,'').replace(',','.'));return isNaN(n)?0:n};
+const info=u=>D.CR[u]||{n:'',c:'',d:'',cu:'',g:'',i:''};
+function card(u,prods,extra,cls){const c=info(u);const nm=c.n&&c.n!==u?esc(c.n):'';
+ return `<div class="c ${cls||''}"><div class="av">${esc(u.replace(/^[_.]+/,'')[0]||'?').toUpperCase()}</div><div class="body"><div class="u"><a href="https://www.tiktok.com/@${esc(u)}" target="_blank" rel="noopener">@${esc(u)}</a></div>
+ <div class="meta">${nm?nm+' · ':''}${c.d?esc(c.d.split(',')[0])+' seguidores':''}${c.g?' · GMV '+esc(c.g):''}</div>
+ ${prods?`<div class="chips">${prods.map(p=>`<span class="chip ${cls==='v'?'v':''}">${esc(D.PROD[p])}</span>`).join('')}</div>`:''}${extra||''}<button class="btn sm" data-msg="${esc(u)}">💬 Enviar mensagem</button></div></div>`}
+const list=o=>Object.keys(o).map(u=>({u,p:o[u]}));
+function filt(arr){const q=$('q').value.trim().toLowerCase();return q?arr.filter(x=>(x.u+' '+(info(x.u).n||'')).toLowerCase().includes(q)):arr}
+const cnt=o=>Object.values(o).reduce((a,b)=>a+b.length,0);
+function dead(o){return new Date(o[3])}
+function left(ms){if(ms<=0){const h=Math.floor(-ms/36e5);return 'atrasado há '+(h>=24?Math.floor(h/24)+' d '+(h%24)+' h':h+' h')}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=24?'faltam '+Math.floor(h/24)+' d '+(h%24)+' h':'faltam '+h+' h '+m+' min'}
+const fmt=d=>d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fday=d=>d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});
+function stats(){const n=Date.now();const late=D.S.filter(o=>dead(o)-n<=0).length,tonight=D.S.filter(o=>{const m=dead(o)-n;return m>0&&m<24*36e5}).length;return{late,tonight}}
+const TABS=[
+ {k:'v',cls:'vid',t:'🎬 Vídeos gravados',n:()=>Object.keys(D.V).length,s:()=>cnt(D.V)+' amostras · '+Object.keys(D.V).reduce((a,u)=>a+(D.VID[u]||[]).length,0)+' vídeos'},
+ {k:'c',t:'📦 Chegou · falta o vídeo',n:()=>Object.keys(D.C).length,s:()=>cnt(D.C)+' amostras entregues'},
+ {k:'t',t:'🚚 A caminho',n:()=>Object.keys(D.T).length,s:()=>cnt(D.T)+' amostras em trânsito'},
+ {k:'s',t:'⏱ Falta enviar',n:()=>D.S.length,s:()=>{const x=stats();return x.late+' atrasados · '+x.tonight+' vencem hoje'},dot:()=>stats().late+stats().tonight},
+ {k:'p',t:'📨 Mensagens para enviar',n:()=>pend().due.length,s:()=>'creators a contatar · intervalo de '+INT()+' d',dot:()=>pend().due.length},
+ {k:'m',t:'💬 Mensagem',n:()=>'',s:()=>'texto para quem recebeu'}];
+let cur=LS.g('aiami_tab')||'v',sortV=LS.g('aiami_sort')||'gmv';
+function head(){$('upd').textContent='Atualizado em '+STAMP+' · só creators que já entraram';
+ $('steps').innerHTML=TABS.slice(0,5).map(t=>`<button class="st ${t.cls||''} ${cur===t.k?'on':''}" data-k="${t.k}">${t.dot&&t.dot()?`<span class="dot">${t.dot()}</span>`:''}<b>${t.n()}</b><span class="t">${t.t}</span><span class="s">${t.s()}</span></button>`).join('');
+ [...document.querySelectorAll('.st')].forEach(b=>b.onclick=()=>go(b.dataset.k));
+ const x=stats();const pd=pend().due.length;$('alert').innerHTML=((pd&&cur!=='p')?`<div class="alert" style="background:#fff7e0;border-color:#e6c14d;color:#6b4e00"><b>Mensagens:</b> ${pd} creator(s) estão sem mensagem há ${INT()} dias ou mais (ou nunca receberam). <a href="#" id="goP" style="color:#6b4e00;font-weight:700">Ver lista</a></div>`:'')+((x.late+x.tonight)?`<div class="alert"><b>Atenção no envio:</b> ${x.late?`${x.late} pedido(s) já passaram do prazo de envio`:''}${x.late&&x.tonight?' e ':''}${x.tonight?`${x.tonight} vence(m) nas próximas 24 h`:''}. Postar na J&amp;T. <a href="#" id="goS" style="color:#b0001f;font-weight:700">Ver lista</a></div>`:'');
+ const gp=$('goP');if(gp)gp.onclick=e=>{e.preventDefault();go('p')};
+ const g=$('goS');if(g)g.onclick=e=>{e.preventDefault();go('s')};
+ $('q').style.display=cur==='m'?'none':'';
+ $('sort').innerHTML=`<button class="lk" id="gu" title="Copia o pedido de atualização e abre o chat com o Claude">🔄 Atualizar</button> <button class="lk ${cur==='m'?'on':''}" id="gm">💬 Mensagem para creators</button> `+((cur==='v'||cur==='c')?`<button class="lk ${sortV==='gmv'?'on':''}" data-s="gmv">Maior GMV</button> <button class="lk ${sortV==='az'?'on':''}" data-s="az">A–Z</button>${cur==='c'?` <button class="lk ${sortV==='old'?'on':''}" data-s="old">Esperando há mais tempo</button>`:''}`:'');
+ $('gm').onclick=()=>go(cur==='m'?'v':'m');
+ [...document.querySelectorAll('[data-s]')].forEach(b=>b.onclick=()=>{sortV=b.dataset.s;LS.s('aiami_sort',sortV);render()})}
+function sorter(a,cur){const s=(cur==='c'||sortV!=='old')?sortV:'gmv';return a.sort((x,y)=>s==='az'?x.u.localeCompare(y.u):s==='old'?daysAgo(D.ORD[y.u]||'01/12')-daysAgo(D.ORD[x.u]||'01/12')||money(info(y.u).g)-money(info(x.u).g):money(info(y.u).g)-money(info(x.u).g))}
+const vlinks=u=>{const l=D.VID[u]||[];return l.length?`<div class="chips" style="margin-top:8px">${l.map((x,i)=>`<a class="chip vl" href="https://www.tiktok.com/@${esc(u)}/video/${x[0]}" target="_blank" rel="noopener">▶ Vídeo ${l.length-i} · ${x[1].split('-').reverse().slice(0,2).join('/')}</a>`).join('')}</div>`:''};
+function vVideos(){const a=sorter(filt(list(D.V)),'v');const o=sorter(filt(list(D.VOLD)),'v');const old=`<details class="nao"><summary>Concluídas antes da campanha (${Object.keys(D.VOLD).length} creators)</summary><div class="sub" style="margin:8px 0 10px">Amostras do programa anterior: os vídeos foram publicados entre janeiro e junho de 2026, antes do convite de inauguração (03/11). Ficam aqui só para consulta.</div><div class="cards">${o.map(x=>card(x.u,x.p,vlinks(x.u),'v')).join('')}</div></details>`;return `<div class="sub" style="margin-bottom:10px">Creators da campanha (amostras pedidas a partir de 03/11) que já gravaram e tiveram a amostra marcada como concluída no TikTok. Clique em "Vídeo" para abrir no TikTok.</div>`+(a.length?`<div class="cards">${a.map(x=>card(x.u,x.p,vlinks(x.u),'v')).join('')}</div>`:'<div class="empty">Nenhum creator da campanha encontrado.</div>')+old}
+function vChegou(){const a=sorter(filt(list(D.C)),'c');
+ const f=u=>{const o=D.ORD[u];if(!o)return '';const d=daysAgo(o);return `<span class="flag ${d>=10?'f-r':d>=7?'f-y':'f-n'}">pedido em ${o} · ${d} dias</span>`};
+ return `<div class="sub" style="margin-bottom:10px">Amostra já entregue pela J&amp;T e vídeo ainda não gravado. A data é a do pedido no Seller Center, então o creator recebeu alguns dias depois.</div>`+(a.length?`<div class="cards">${a.map(x=>card(x.u,x.p,f(x.u))).join('')}</div>`:'<div class="empty">Nenhum creator encontrado.</div>')}
+function vTransito(){const a=sorter(filt(list(D.T)),'t');return `<div class="sub" style="margin-bottom:10px">Pedido já postado, ainda não entregue ao creator.</div>`+(a.length?`<div class="cards">${a.map(x=>card(x.u,x.p,`<span class="flag f-n">pedido em ${D.ORD[x.u]||'—'}</span>`)).join('')}</div>`:'<div class="empty">Nenhum creator encontrado.</div>')}
+function vEnviar(){const n=Date.now();const by={};filt(D.S.map(o=>({u:o[0],o}))).forEach(x=>{(by[x.u]=by[x.u]||[]).push(x.o)});
+ const us=Object.keys(by).sort((a,b)=>Math.min(...by[a].map(o=>+dead(o)))-Math.min(...by[b].map(o=>+dead(o))));
+ const html=us.map(u=>{const os=by[u].sort((a,b)=>dead(a)-dead(b));const worst=dead(os[0])-n;const late=worst<=0;
+  const ex=os.map(o=>{const m=dead(o)-n;const cl=m<=0?'f-r':m<24*36e5?'f-r':m<48*36e5?'f-y':'f-g';return `<div class="ord"><b>${esc(o[1])}</b><br><span class="flag ${cl}">${left(m)}</span> <span style="color:var(--mut)">prazo ${fmt(dead(o))}${o[4]?'':' (estimado)'} · pedido ${fday(new Date(o[2]+':00-03:00'))}</span></div>`}).join('');
+  return card(u,null,ex,late?'late':'')}).join('');
+ const nao=D.NAO.map(x=>`<div class="c"><div class="av">${esc(x[0][0]).toUpperCase()}</div><div class="body"><div class="u">@${esc(x[0])}</div><div class="meta">${esc(x[1])}</div><div class="meta" style="margin-top:6px">${esc(x[2])}</div></div></div>`).join('');
+ return `<div class="sub" style="margin-bottom:10px">Pedidos aprovados que ainda não foram postados na J&amp;T, do prazo mais curto para o mais longo. Prazos "estimados" são uma conta de 2 dias a partir do pedido; o TikTok mostra o prazo exato dentro do pedido.</div>`+(us.length?`<div class="cards">${html}</div>`:'<div class="empty">Nenhum pedido encontrado.</div>')+`<details class="nao"><summary>Não serão enviados (${D.NAO.length})</summary><div class="cards" style="margin-top:10px">${nao}</div></details>`}
+function vMsg(){const all=Object.keys(D.T).concat(Object.keys(D.C));const opts=Object.keys(D.T).map(u=>`<option value="${esc(u)}">@${esc(u)} (a caminho)</option>`).join('');
+ return `<div class="msg"><div class="sub" style="margin-bottom:10px">Mensagem padrão para quando a amostra de um creator é enviada. <b>[NOME]</b> vira o @ do creator. O texto é editável e fica salvo só neste navegador. Este painel não envia pelo TikTok: ele só copia o texto.</div>
+ <textarea id="mt" spellcheck="true"></textarea><div class="row"><select id="ms"><option value="">Escolha o creator…</option>${opts}</select><button class="btn pri" id="mc">Copiar para o creator</button><button class="btn" id="mr">Restaurar texto padrão</button><span class="ok" id="mo"></span></div></div>`}
+function bindMsg(){const t=$('mt');t.value=LS.g('aiami_msg')||MSG;t.addEventListener('input',()=>LS.s('aiami_msg',t.value));
+ const ok=()=>{$('mo').textContent='Copiado!';setTimeout(()=>$('mo').textContent='',2200)};
+ const cp=s=>{const fb=()=>{t.select();document.execCommand('copy');ok()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb()};
+ $('mc').onclick=()=>{const u=$('ms').value;if(!u){$('mo').textContent='Escolha um creator.';return}cp(t.value.split('[NOME]').join('@'+u))};
+ $('mr').onclick=()=>{if(confirm('Voltar ao texto padrão?')){t.value=MSG;LS.s('aiami_msg','')}}}
+
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const isod=i=>new Date(i+'T00:00:00');
+const since=i=>Math.round((today()-isod(i))/864e5);
+const fiso=i=>i.split('-').reverse().slice(0,2).join('/');
+const INT=()=>{const n=parseInt(LS.g('aiami_int'),10);return n>=1&&n<=60?n:5};
+function SENT(){try{const o=JSON.parse(LS.g('aiami_sent')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function saveSent(o){LS.s('aiami_sent',JSON.stringify(o))}
+function pend(){const S=SENT(),n=INT();const all=Object.keys(D.C).map(u=>({u,st:'c'})).concat(Object.keys(D.T).filter(u=>!D.C[u]).map(u=>({u,st:'t'})));
+ const rows=all.map(x=>{const h=Array.from(new Set((S[x.u]||[]).concat(D.SD.SEED[x.u]||[]))).sort();const resp=D.SD.RESP[x.u]||null,lim=D.SD.LIM.includes(x.u);const last=h.length?h[h.length-1]:null;const d=last?since(last):null;const wait=D.ORD[x.u]?daysAgo(D.ORD[x.u]):0;return Object.assign(x,{resp,lim,last,d,cnt:h.length,wait,left:last?Math.max(0,n-d):0,isdue:!lim&&(!last||d>=n)})});
+ const due=rows.filter(r=>r.isdue).sort((a,b)=>(b.resp?1:0)-(a.resp?1:0)||(a.last?1:0)-(b.last?1:0)||(b.d||0)-(a.d||0)||b.wait-a.wait||money(info(b.u).g)-money(info(a.u).g));
+ const rest=rows.filter(r=>!r.isdue).sort((a,b)=>a.left-b.left||a.u.localeCompare(b.u));
+ return {due,rest,rows}}
+function vPend(){const P=pend(),n=INT();const q=$('q').value.trim().toLowerCase();const f=a=>q?a.filter(r=>(r.u+' '+(info(r.u).n||'')).toLowerCase().includes(q)):a;
+ const ex=r=>{const rp=r.resp?`<div style="margin-top:8px"><span class="flag f-r">⚠ criador respondeu em ${r.resp}: responda pelo chat antes de mandar lembrete</span></div>`:'';const lm=r.lim?`<div style="margin-top:8px"><span class="flag f-r">limite de 5 mensagens do TikTok: só 30 dias após a última</span></div>`:'';const fl=r.resp&&!r.last?'':!r.last?`<span class="flag f-r">nunca recebeu mensagem</span>`:`<span class="flag ${r.isdue?(r.d>=n*2?'f-r':'f-y'):'f-g'}">última mensagem há ${r.d} d (${fiso(r.last)})${r.isdue?'':' · libera em '+r.left+' d'}</span>`;
+  const st=r.st==='c'?`<span class="flag f-n">chegou · ${D.ORD[r.u]?'pedido em '+D.ORD[r.u]+' · '+r.wait+' d':'sem vídeo'}</span>`:`<span class="flag f-n">a caminho</span>`;
+  return rp+lm+`<div style="margin-top:8px">${fl} ${st}${r.cnt?` <span class="flag f-n">${r.cnt} msg enviada(s)</span>`:''}</div>
+  <div class="row" style="margin:8px 0 2px;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-sent="${esc(r.u)}">✓ Já enviei hoje</button><label style="font-size:12px;color:var(--mut)">ou em <input type="date" data-sd="${esc(r.u)}" max="${iso(today())}" style="font:inherit;font-size:12px"></label>${(SENT()[r.u]||[]).length?`<button class="btn sm" data-undo="${esc(r.u)}">↩ Desfazer</button>`:''}</div>`};
+ const cd=r=>card(r.u,null,ex(r),r.isdue&&!r.last?'late':'');
+ const d=f(P.due),rs=f(P.rest);
+ return `<div class="msg"><div class="sub" style="margin-bottom:10px">Creators que ainda não postaram vídeo (amostra entregue ou a caminho). Aparecem primeiro quem <b>nunca recebeu mensagem</b> e quem está sem mensagem há mais tempo. Clique em <b>💬 Enviar mensagem</b> (copia o texto e abre o chat do TikTok), cole a mensagem lá e depois marque <b>✓ Já enviei hoje</b>. O painel não envia sozinho e não sabe se você mandou: o registro só muda quando você marca.</div>
+ <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Dias entre mensagens: <input id="pi" type="number" min="1" max="60" value="${n}" style="width:60px;font:inherit"></label><button class="btn sm" id="pe">Copiar registro</button><button class="btn sm" id="pm">Colar registro</button><span class="ok" id="po"></span></div>
+ <div class="sub" style="margin:0 0 10px;font-size:12px">As datas vindas do chat do TikTok (lidas em ${D.SD.CHAT}) já estão carregadas; as marcações feitas aqui ficam salvas só neste navegador (não sincronizam entre pessoas ou aparelhos). Para levar a outra pessoa/aparelho, use "Copiar registro" e "Colar registro".</div></div>
+ <h3 style="margin:6px 0 8px;font-size:15px">Precisam de mensagem agora (${P.due.length})</h3>`+(d.length?`<div class="cards">${d.map(cd).join('')}</div>`:'<div class="empty">Ninguém precisa de mensagem agora.</div>')+
+ `<details class="nao"><summary>Aguardando o intervalo (${P.rest.length})</summary><div class="cards" style="margin-top:10px">${rs.map(cd).join('')}</div></details>`}
+function bindPend(){const o=$('po');const say=t=>{o.textContent=t;setTimeout(()=>o.textContent='',2500)};
+ $('pi').onchange=()=>{let v=parseInt($('pi').value,10);if(!(v>=1&&v<=60))v=5;LS.s('aiami_int',String(v));render()};
+ $('pe').onclick=()=>{const t=JSON.stringify(SENT());const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();say('Registro copiado')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>say('Registro copiado'),fb);else fb()};
+ $('pm').onclick=()=>{const t=prompt('Cole aqui o registro copiado de outro navegador. Ele será mesclado com o atual (vale a data mais recente de cada creator).');if(!t)return;try{const n=JSON.parse(t);const c=SENT();Object.keys(n).forEach(u=>{if(!Array.isArray(n[u]))return;const m=Array.from(new Set((c[u]||[]).concat(n[u].filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))))).sort();if(m.length)c[u]=m});saveSent(c);render()}catch(e){say('Registro inválido')}}}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-sent]'),b=ev.target.closest('[data-undo]');
+ if(a){const u=a.getAttribute('data-sent'),S=SENT(),t=iso(today());S[u]=Array.from(new Set((S[u]||[]).concat([t]))).sort();saveSent(S);render();return}
+ if(b){const u=b.getAttribute('data-undo'),S=SENT();if(S[u]){S[u].pop();if(!S[u].length)delete S[u]}saveSent(S);render()}});
+document.addEventListener('change',ev=>{const i=ev.target.closest&&ev.target.closest('[data-sd]');if(!i||!i.value)return;const u=i.getAttribute('data-sd'),S=SENT();S[u]=Array.from(new Set((S[u]||[]).concat([i.value]))).sort();saveSent(S);render()});
+
+const IM='https://affiliate.tiktok.com/seller/im?shop_region=BR&shop_id=7494303711271487004';
+function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',6000)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-msg]');if(!b)return;const u=b.getAttribute('data-msg');const txt=(LS.g('aiami_msg')||MSG).split('[NOME]').join('@'+u);
+ window.open(IM,'_blank','noopener');
+ const done=()=>toast('Mensagem copiada. No chat, busque @'+u+' em "Procurar contatos", abra a conversa e cole (Ctrl+V).');
+ const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()});
+const CHAT='https://claude.ai/code/session_01EXL8xA3xLdiziUrMAgzhAv';const UPD='atualiza o dashboard (NÃO aceite nenhuma solicitação de amostra, só leia e atualize)';
+document.addEventListener('click',ev=>{if(!ev.target.closest('#gu'))return;window.open(CHAT,'_blank','noopener');
+ const done=()=>toast('Pedido copiado. No chat do Claude, cole (Ctrl+V) e envie. A atualização só roda depois que você enviar.');
+ const fb=()=>{const a=document.createElement('textarea');a.value=UPD;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(UPD).then(done,fb);else fb()});
+function render(){head();const v={v:vVideos,c:vChegou,t:vTransito,s:vEnviar,p:vPend,m:vMsg}[cur]();$('view').innerHTML=v;if(cur==='m')bindMsg();if(cur==='p')bindPend()}
+function go(k){cur=k;LS.s('aiami_tab',k);render();window.scrollTo(0,0)}
+$('q').addEventListener('input',render);
+if(!TABS.some(t=>t.k===cur))cur='v';
+render();
+</script></body></html>
