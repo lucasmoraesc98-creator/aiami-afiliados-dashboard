@@ -53,7 +53,7 @@ details.nao{margin-top:22px}details.nao summary{cursor:pointer;font-weight:800;f
 <div id="alert"></div>
 <div class="tools" id="tools"><input type="search" id="q" placeholder="Buscar creator…" autocomplete="off"><span id="sort"></span></div>
 <div id="view"></div>
-<div class="foot">Fonte: Central de afiliados e Seller Center do TikTok Shop, lidos em __STAMP__. Considera as amostras pedidas a partir do convite de inauguração (03/11/2026). Datas de pedido são as do Seller Center (a data de entrega não aparece na lista). "Vídeo gravado" = amostra marcada como concluída no TikTok. Para atualizar, use o botão 🔄 Atualizar (ele copia o pedido e abre o chat com o Claude).</div>
+<div class="foot">Fonte: Central de afiliados e Seller Center do TikTok Shop, lidos em __STAMP__. Considera as amostras pedidas a partir do convite de inauguração (03/11/2026). Datas de pedido são as do Seller Center (a data de entrega não aparece na lista). "Vídeo gravado" = amostra marcada como concluída no TikTok. Atualizado automaticamente todos os dias às 11h.</div>
 </div>
 <script>
 /*DATA*/
@@ -95,7 +95,7 @@ function head(){$('upd').textContent='Atualizado em '+STAMP+' · só creators qu
  const gp=$('goP');if(gp)gp.onclick=e=>{e.preventDefault();go('p')};
  const g=$('goS');if(g)g.onclick=e=>{e.preventDefault();go('s')};
  $('q').style.display=(cur==='m'||cur==='a')?'none':'';
- $('sort').innerHTML=`<button class="lk" id="gu" title="Copia o pedido de atualização e abre o chat com o Claude">🔄 Atualizar</button> <button class="lk ${cur==='m'?'on':''}" id="gm">💬 Mensagem para creators</button> <button class="lk ${cur==='a'?'on':''}" id="ga">⚡ Mensagem do envio automático</button> `+((cur==='v'||cur==='c')?`<button class="lk ${sortV==='gmv'?'on':''}" data-s="gmv">Maior GMV</button> <button class="lk ${sortV==='az'?'on':''}" data-s="az">A–Z</button>${cur==='c'?` <button class="lk ${sortV==='old'?'on':''}" data-s="old">Esperando há mais tempo</button>`:''}`:'');
+ $('sort').innerHTML=`<button class="lk ${cur==='m'?'on':''}" id="gm">💬 Mensagem para creators</button> <button class="lk ${cur==='a'?'on':''}" id="ga">⚡ Mensagem do envio automático</button> `+((cur==='v'||cur==='c')?`<button class="lk ${sortV==='gmv'?'on':''}" data-s="gmv">Maior GMV</button> <button class="lk ${sortV==='az'?'on':''}" data-s="az">A–Z</button>${cur==='c'?` <button class="lk ${sortV==='old'?'on':''}" data-s="old">Esperando há mais tempo</button>`:''}`:'');
  $('gm').onclick=()=>go(cur==='m'?'v':'m');$('ga').onclick=()=>go(cur==='a'?'p':'a');
  [...document.querySelectorAll('[data-s]')].forEach(b=>b.onclick=()=>{sortV=b.dataset.s;LS.s('aiami_sort',sortV);render()})}
 function sorter(a,cur){const s=(cur==='c'||sortV!=='old')?sortV:'gmv';return a.sort((x,y)=>s==='az'?x.u.localeCompare(y.u):s==='old'?daysAgo(D.ORD[y.u]||'01/12')-daysAgo(D.ORD[x.u]||'01/12')||money(info(y.u).g)-money(info(x.u).g):money(info(y.u).g)-money(info(x.u).g))}
@@ -178,11 +178,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-msg]');i
  const done=()=>toast('Mensagem copiada. No chat, busque @'+u+' em "Procurar contatos", abra a conversa e cole (Ctrl+V).');
  const fb=()=>{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb()});
-const CHAT='https://claude.ai/code/session_01EXL8xA3xLdiziUrMAgzhAv';const UPD='atualiza o dashboard (NÃO aceite nenhuma solicitação de amostra, só leia e atualize)';
-document.addEventListener('click',ev=>{if(!ev.target.closest('#gu'))return;window.open(CHAT,'_blank','noopener');
- const done=()=>toast('Pedido copiado. No chat do Claude, cole (Ctrl+V) e envie. A atualização só roda depois que você enviar.');
- const fb=()=>{const a=document.createElement('textarea');a.value=UPD;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(UPD).then(done,fb);else fb()});
 function render(){head();const v={v:vVideos,c:vChegou,t:vTransito,s:vEnviar,p:vPend,m:vMsg,a:vAuto}[cur]();$('view').innerHTML=v;if(cur==='m')bindMsg();if(cur==='a')bindAuto();}
 function go(k){cur=k;LS.s('aiami_tab',k);render();window.scrollTo(0,0)}
 $('q').addEventListener('input',render);
