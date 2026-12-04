@@ -85,6 +85,7 @@ const TABS=[
  {k:'t',t:'🚚 A caminho',n:()=>Object.keys(D.T).length,s:()=>cnt(D.T)+' amostras em trânsito'},
  {k:'s',t:'⏱ Falta enviar',n:()=>D.S.length,s:()=>{const x=stats();return x.late+' atrasados · '+x.tonight+' vencem hoje'},dot:()=>stats().late+stats().tonight},
  {k:'p',t:'📨 Mensagens para enviar',n:()=>pend().due.length,s:()=>'creators a contatar · intervalo de '+INT()+' d',dot:()=>pend().due.length},
+ {k:'a',t:'',n:()=>'',s:()=>''},
  {k:'m',t:'💬 Mensagem',n:()=>'',s:()=>'texto para quem recebeu'}];
 let cur=LS.g('aiami_tab')||'v',sortV=LS.g('aiami_sort')||'gmv';
 function head(){$('upd').textContent='Atualizado em '+STAMP+' · só creators que já entraram';
@@ -93,9 +94,9 @@ function head(){$('upd').textContent='Atualizado em '+STAMP+' · só creators qu
  const x=stats();const pd=pend().due.length;$('alert').innerHTML=((pd&&cur!=='p')?`<div class="alert" style="background:#fff7e0;border-color:#e6c14d;color:#6b4e00"><b>Mensagens:</b> ${pd} creator(s) estão sem mensagem há ${INT()} dias ou mais (ou nunca receberam). <a href="#" id="goP" style="color:#6b4e00;font-weight:700">Ver lista</a></div>`:'')+((x.late+x.tonight)?`<div class="alert"><b>Atenção no envio:</b> ${x.late?`${x.late} pedido(s) já passaram do prazo de envio`:''}${x.late&&x.tonight?' e ':''}${x.tonight?`${x.tonight} vence(m) nas próximas 24 h`:''}. Postar na J&amp;T. <a href="#" id="goS" style="color:#b0001f;font-weight:700">Ver lista</a></div>`:'');
  const gp=$('goP');if(gp)gp.onclick=e=>{e.preventDefault();go('p')};
  const g=$('goS');if(g)g.onclick=e=>{e.preventDefault();go('s')};
- $('q').style.display=cur==='m'?'none':'';
- $('sort').innerHTML=`<button class="lk" id="gu" title="Copia o pedido de atualização e abre o chat com o Claude">🔄 Atualizar</button> <button class="lk ${cur==='m'?'on':''}" id="gm">💬 Mensagem para creators</button> `+((cur==='v'||cur==='c')?`<button class="lk ${sortV==='gmv'?'on':''}" data-s="gmv">Maior GMV</button> <button class="lk ${sortV==='az'?'on':''}" data-s="az">A–Z</button>${cur==='c'?` <button class="lk ${sortV==='old'?'on':''}" data-s="old">Esperando há mais tempo</button>`:''}`:'');
- $('gm').onclick=()=>go(cur==='m'?'v':'m');
+ $('q').style.display=(cur==='m'||cur==='a')?'none':'';
+ $('sort').innerHTML=`<button class="lk" id="gu" title="Copia o pedido de atualização e abre o chat com o Claude">🔄 Atualizar</button> <button class="lk ${cur==='m'?'on':''}" id="gm">💬 Mensagem para creators</button> <button class="lk ${cur==='a'?'on':''}" id="ga">⚡ Mensagem do envio automático</button> `+((cur==='v'||cur==='c')?`<button class="lk ${sortV==='gmv'?'on':''}" data-s="gmv">Maior GMV</button> <button class="lk ${sortV==='az'?'on':''}" data-s="az">A–Z</button>${cur==='c'?` <button class="lk ${sortV==='old'?'on':''}" data-s="old">Esperando há mais tempo</button>`:''}`:'');
+ $('gm').onclick=()=>go(cur==='m'?'v':'m');$('ga').onclick=()=>go(cur==='a'?'p':'a');
  [...document.querySelectorAll('[data-s]')].forEach(b=>b.onclick=()=>{sortV=b.dataset.s;LS.s('aiami_sort',sortV);render()})}
 function sorter(a,cur){const s=(cur==='c'||sortV!=='old')?sortV:'gmv';return a.sort((x,y)=>s==='az'?x.u.localeCompare(y.u):s==='old'?daysAgo(D.ORD[y.u]||'01/12')-daysAgo(D.ORD[x.u]||'01/12')||money(info(y.u).g)-money(info(x.u).g):money(info(y.u).g)-money(info(x.u).g))}
 const vlinks=u=>{const l=D.VID[u]||[];return l.length?`<div class="chips" style="margin-top:8px">${l.map((x,i)=>`<a class="chip vl" href="https://www.tiktok.com/@${esc(u)}/video/${x[0]}" target="_blank" rel="noopener">▶ Vídeo ${l.length-i} · ${x[1].split('-').reverse().slice(0,2).join('/')}</a>`).join('')}</div>`:''};
@@ -114,6 +115,16 @@ function vEnviar(){const n=Date.now();const by={};filt(D.S.map(o=>({u:o[0],o})))
 function vMsg(){const all=Object.keys(D.T).concat(Object.keys(D.C));const opts=Object.keys(D.T).map(u=>`<option value="${esc(u)}">@${esc(u)} (a caminho)</option>`).join('');
  return `<div class="msg"><div class="sub" style="margin-bottom:10px">Mensagem padrão para quando a amostra de um creator é enviada. <b>[NOME]</b> vira o @ do creator. O texto é editável e fica salvo só neste navegador. Este painel não envia pelo TikTok: ele só copia o texto.</div>
  <textarea id="mt" spellcheck="true"></textarea><div class="row"><select id="ms"><option value="">Escolha o creator…</option>${opts}</select><button class="btn pri" id="mc">Copiar para o creator</button><button class="btn" id="mr">Restaurar texto padrão</button><span class="ok" id="mo"></span></div></div>`}
+function vAuto(){const txt=AUTOMSG!==null?AUTOMSG:AUTO_DEFAULT;
+ return `<div class="msg"><div class="sub" style="margin-bottom:10px">Texto que o Claude envia no chat do TikTok Seller Center para os creators que estão na fila do <b>⚡ Envio automático</b> (rodadas das 12h e das 16h). <b>[NOME]</b> vira o @ do creator. A rodada lê este texto na hora de enviar, então o que estiver salvo aqui vale na próxima rodada. Máximo de 1.900 caracteres.</div>
+ <textarea id="at" maxlength="1900" spellcheck="true"></textarea><div class="row"><button class="btn pri" id="as" ${DB&&dbState==='on'?'':'disabled'}>Salvar mensagem</button><button class="btn" id="ar">Restaurar texto padrão</button><span class="ok" id="ao"></span><span id="ac" style="font-size:12px;color:var(--mut)"></span></div>
+ <div style="font-size:12px;color:var(--mut);margin:8px 0">${dbState==='on'?(AUTOMSG!==null?'Salva: esta mensagem será usada na próxima rodada.':'Nenhuma mensagem salva ainda: a rodada usa o texto padrão abaixo.'):'Salvar só funciona abrindo o dashboard pelo link do Claude.'}</div>
+ <div class="sub" style="margin:10px 0 4px"><b>Prévia</b> (para @exemplo):</div><div id="ap" style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px"></div></div>`}
+function bindAuto(){const t=$('at');t.value=AUTOMSG!==null?AUTOMSG:AUTO_DEFAULT;
+ const up=()=>{$('ac').textContent=t.value.length+'/1900';$('ap').textContent=t.value.split('[NOME]').join('@exemplo')};up();t.addEventListener('input',up);
+ const say=s=>{$('ao').textContent=s;setTimeout(()=>{const e=$('ao');if(e)e.textContent=''},2500)};
+ $('as').onclick=()=>{if(!DB)return;const v=t.value.trim();if(!v){say('Escreva a mensagem.');return}$('as').disabled=true;DB.doc('config/automsg').set({text:v,updatedAt:new Date().toISOString()}).then(()=>{say('Salva!');$('as').disabled=false},e=>{say('Não foi possível salvar ('+(e&&e.code||'erro')+')');$('as').disabled=false})};
+ $('ar').onclick=()=>{if(!confirm('Voltar ao texto padrão?'))return;t.value=AUTO_DEFAULT;up();if(DB&&dbState==='on'&&AUTOMSG!==null)DB.doc('config/automsg').delete().then(()=>say('Texto padrão restaurado.'),()=>say('Não foi possível restaurar.'));else say('Texto padrão restaurado.')}}
 function bindMsg(){const t=$('mt');t.value=LS.g('aiami_msg')||MSG;t.addEventListener('input',()=>LS.s('aiami_msg',t.value));
  const ok=()=>{$('mo').textContent='Copiado!';setTimeout(()=>$('mo').textContent='',2200)};
  const cp=s=>{const fb=()=>{t.select();document.execCommand('copy');ok()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb()};
@@ -127,10 +138,11 @@ const fiso=i=>i.split('-').reverse().slice(0,2).join('/');
 const INT=()=>5;
 function SENT(){try{const o=JSON.parse(LS.g('aiami_sent')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
 function saveSent(o){LS.s('aiami_sent',JSON.stringify(o))}
-let DB=null,QUEUE={},dbState='loading';
+const AUTO_DEFAULT="Oi, [NOME]! 💗 Aqui é da AIAMI Asian Beauty Care.\n\nPassando para lembrar que a sua amostra já chegou! Assim que puder, a gente adoraria ver o seu vídeo no ar. Lembrando que a comissão é de 12,5% sobre as vendas pelo seu link na TikTok Shop.\n\nQualquer dúvida sobre o conteúdo, é só chamar por aqui. Mal podemos esperar para ver o que você vai criar! ✨";
+let DB=null,QUEUE={},dbState='loading',AUTOMSG=null;
 (async()=>{try{if(window.claude&&claude.use)DB=await claude.use('db')}catch(e){DB=null}
  if(!DB){dbState='off';if(cur==='p')render();return}
- try{DB.collection('autoq').onSnapshot(s=>{const q={};s.docs.forEach(d=>{q[d.id]=d.data()});QUEUE=q;dbState='on';if(cur==='p')render()},e=>{dbState='err';if(cur==='p')render()})}catch(e){dbState='err'}})();
+ try{DB.doc('config/automsg').onSnapshot(s=>{const d=s.exists?s.data():null;AUTOMSG=d&&typeof d.text==='string'?d.text:null;const a=document.activeElement;if(cur==='a'&&!(a&&a.id==='at'))render()},e=>{});DB.collection('autoq').onSnapshot(s=>{const q={};s.docs.forEach(d=>{q[d.id]=d.data()});QUEUE=q;dbState='on';if(cur==='p')render()},e=>{dbState='err';if(cur==='p')render()})}catch(e){dbState='err'}})();
 const nextRun=()=>{const h=new Date().getHours();return h<12?'hoje às 12h':h<16?'hoje às 16h':'amanhã às 12h'};
 const qn=()=>Object.values(QUEUE).filter(x=>x&&x.st==='queued').length;
 const qd=x=>{try{return iso(new Date(x))}catch(e){return null}};
@@ -171,7 +183,7 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('#gu'))return;windo
  const done=()=>toast('Pedido copiado. No chat do Claude, cole (Ctrl+V) e envie. A atualização só roda depois que você enviar.');
  const fb=()=>{const a=document.createElement('textarea');a.value=UPD;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(UPD).then(done,fb);else fb()});
-function render(){head();const v={v:vVideos,c:vChegou,t:vTransito,s:vEnviar,p:vPend,m:vMsg}[cur]();$('view').innerHTML=v;if(cur==='m')bindMsg();}
+function render(){head();const v={v:vVideos,c:vChegou,t:vTransito,s:vEnviar,p:vPend,m:vMsg,a:vAuto}[cur]();$('view').innerHTML=v;if(cur==='m')bindMsg();if(cur==='a')bindAuto();}
 function go(k){cur=k;LS.s('aiami_tab',k);render();window.scrollTo(0,0)}
 $('q').addEventListener('input',render);
 if(!TABS.some(t=>t.k===cur))cur='v';

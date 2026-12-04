@@ -31,6 +31,6 @@ V={u:p for u,p in V.items() if u in NEW}
 SD=json.load(open('tools/seed.json'))
 DATA=dict(SD=SD,VID=VID,VOLD=VOLD,V=V,T=T,C=Ch,ORD=ORD,S=S,NAO=NAO,CR=cr,PROD=PROD)
 tpl=open('tools/tpl.html').read()
-out=tpl.replace('/*DATA*/','const D='+json.dumps(DATA,ensure_ascii=False,separators=(',',':'))+';').replace('/*MSG*/','const MSG='+json.dumps(MSG,ensure_ascii=False)+';').replace('__STAMP__','04/12/2026 12:05')
+out=tpl.replace('/*DATA*/','const D='+json.dumps(DATA,ensure_ascii=False,separators=(',',':'))+';').replace('/*MSG*/','const MSG='+json.dumps(MSG,ensure_ascii=False)+';').replace('__STAMP__','04/12/2026 12:15')
 open('index.html','w').write(out)
 print(len(out),len(users),'sem nome:',[u for u in cr if not cr[u]['n']])
