@@ -29,7 +29,8 @@ NEW={'antoniamurilolaiza','grandejota','vick.indica','bruna.charme.shop','dailyl
 VOLD={u:p for u,p in V.items() if u not in NEW}
 V={u:p for u,p in V.items() if u in NEW}
 SD=json.load(open('tools/seed.json'))
-DATA=dict(SD=SD,VID=VID,VOLD=VOLD,V=V,T=T,C=Ch,ORD=ORD,S=S,NAO=NAO,CR=cr,PROD=PROD)
+SALES=dict(since='03/11',read='07/12 12:35',prog=0,o=[dict(d='08/11',c='valpetrin',v=69.9,st='liquidado'),dict(d='01/12',c='brazil.operations',v=69.9,st='pendente')])
+DATA=dict(SALES=SALES,SD=SD,VID=VID,VOLD=VOLD,V=V,T=T,C=Ch,ORD=ORD,S=S,NAO=NAO,CR=cr,PROD=PROD)
 tpl=open('tools/tpl.html').read()
 out=tpl.replace('/*DATA*/','const D='+json.dumps(DATA,ensure_ascii=False,separators=(',',':'))+';').replace('/*MSG*/','const MSG='+json.dumps(MSG,ensure_ascii=False)+';').replace('__STAMP__','07/12/2026 12:10')
 open('index.html','w').write(out)
